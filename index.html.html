@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holiday Calendar — Zurich Office</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FFFFFF'/%3E%3Crect x='12' y='12' width='8' height='8' rx='1' fill='%23E5384F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #FFFFFF; color: #0A0A0A; height: 100vh; overflow: hidden; }
+.hc-wrap { display: grid; grid-template-columns: 240px 1fr; height: 100vh; }
+
+/* Sidebar */
+.hc-side { border-right: 1px solid #E5E5E5; display: flex; flex-direction: column; background: #FFFFFF; }
+.hc-side-head { padding: 24px 24px 20px; border-bottom: 1px solid #E5E5E5; }
+.hc-brand { display: flex; align-items: center; gap: 10px; }
+.hc-dot { width: 10px; height: 10px; background: #E5384F; border-radius: 2px; flex-shrink: 0; }
+.hc-wm { font-size: 15px; font-weight: 600; color: #0A0A0A; letter-spacing: -0.01em; line-height: 1; }
+.hc-sub { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #737373; margin-top: 8px; margin-left: 20px; }
+.hc-nav { flex: 1; padding: 12px 0; overflow-y: auto; }
+.hc-nav-btn { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 24px; font-size: 14px; color: #525252; background: none; border: 0; border-left: 2px solid transparent; cursor: pointer; text-align: left; font-family: inherit; transition: background .12s, color .12s; position: relative; }
+.hc-nav-btn:hover { color: #0A0A0A; background: #FAFAFA; }
+.hc-nav-active { color: #0A0A0A; background: #FAFAFA; border-left-color: #E5384F; font-weight: 500; }
+.hc-nav-plus { margin-left: auto; color: #E5384F; font-weight: 600; font-size: 13px; font-family: 'JetBrains Mono', monospace; }
+.hc-nav-badge { background: #E5384F; color: #FFFFFF; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 10px; margin-left: auto; font-family: 'JetBrains Mono', monospace; }
+.hc-nav-section { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: #A3A3A3; padding: 12px 24px 4px; }
+.hc-session { padding: 20px 24px; border-top: 1px solid #E5E5E5; }
+.hc-ss-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: #A3A3A3; margin-bottom: 6px; }
+.hc-ss-name { font-size: 14px; color: #0A0A0A; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+.hc-ss-role { font-size: 12px; color: #525252; }
+.hc-role-tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; padding: 1px 6px; border-radius: 8px; letter-spacing: 0.06em; font-weight: 500; }
+.hc-role-tag-super { background: #E5384F; color: #FFFFFF; }
+.hc-role-tag-admin { background: #4FB89E; color: #FFFFFF; }
+.hc-role-tag-user { background: #FAFAFA; color: #525252; border: 1px solid #E5E5E5; }
+
+/* Main */
+.hc-main { display: flex; flex-direction: column; background: #FAFAFA; min-width: 0; overflow: hidden; }
+.hc-topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 40px; border-bottom: 1px solid #E5E5E5; background: #FFFFFF; flex-shrink: 0; }
+.hc-tb-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: #737373; }
+.hc-tb-row { display: flex; gap: 6px; align-items: center; }
+.hc-tb-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: #737373; margin-right: 4px; }
+.hc-tb-pers { display: flex; align-items: center; gap: 6px; padding: 4px 10px; background: #FAFAFA; border: 1px solid #E5E5E5; border-radius: 6px; font-size: 12px; color: #525252; margin-right: 12px; }
+.hc-tb-pers select { background: transparent; border: 0; color: #0A0A0A; font-size: 12px; font-family: inherit; padding: 2px 4px; cursor: pointer; }
+.hc-btn { padding: 6px 12px; font-size: 12px; border: 1px solid #E5E5E5; background: #FFFFFF; color: #525252; border-radius: 6px; cursor: pointer; font-family: inherit; transition: border-color .12s; }
+.hc-btn:hover { border-color: #A3A3A3; }
+.hc-btn-ink { background: #0A0A0A; border-color: #0A0A0A; color: #FFFFFF; }
+.hc-btn-coral { background: #E5384F; border-color: #E5384F; color: #FFFFFF; }
+.hc-btn-teal { background: #4FB89E; border-color: #4FB89E; color: #FFFFFF; }
+.hc-content { flex: 1; padding: 32px 40px; overflow: auto; }
+.hc-h2 { font-size: 30px; margin: 0 0 6px; font-weight: 600; letter-spacing: -0.02em; color: #0A0A0A; line-height: 1.15; }
+.hc-h2-sub { font-size: 14px; font-weight: 400; color: #737373; margin-left: 10px; }
+.hc-subtitle { font-size: 14px; color: #525252; margin: 0; }
+.hc-head { margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.hc-card { background: #FFFFFF; border: 1px solid #E5E5E5; border-radius: 6px; overflow: hidden; }
+
+/* Inputs */
+.hc-sel, .hc-inp { background: #FFFFFF; border: 1px solid #E5E5E5; color: #0A0A0A; padding: 9px 12px; font-size: 13px; border-radius: 6px; font-family: inherit; }
+.hc-sel:focus, .hc-inp:focus { outline: none; border-color: #0A0A0A; }
+.hc-inp-wide { width: 100%; }
+.hc-label { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: #737373; }
+.hc-label-n { color: #E5384F; font-weight: 600; }
+
+/* Controls bar */
+.hc-ctrls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.hc-month-nav { display: flex; align-items: center; gap: 4px; }
+.hc-month-btn { background: #FFFFFF; border: 1px solid #E5E5E5; color: #525252; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 6px; cursor: pointer; font-family: inherit; }
+.hc-month-btn:hover { border-color: #A3A3A3; color: #0A0A0A; }
+.hc-month-label { padding: 0 12px; font-size: 14px; font-weight: 500; min-width: 130px; text-align: center; }
+.hc-toggle { display: flex; gap: 4px; }
+.hc-toggle-btn { padding: 7px 14px; font-size: 13px; border: 1px solid #E5E5E5; background: #FFFFFF; color: #525252; border-radius: 6px; cursor: pointer; font-family: inherit; }
+.hc-toggle-btn-active { background: #0A0A0A; border-color: #0A0A0A; color: #FFFFFF; }
+
+/* Legend */
+.hc-legend { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 12px 16px; background: #FAFAFA; border: 1px solid #E5E5E5; border-radius: 6px; margin-bottom: 16px; }
+.hc-leg-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #525252; }
+.hc-leg-swatch { width: 14px; height: 14px; border-radius: 2px; }
+.hc-leg-pending { background: #FEE2E7; border: 1px dashed #E5384F; }
+.hc-leg-conf { background: #4FB89E; }
+.hc-leg-pub { background: #FEE2E7; border: 1px solid #E5384F; }
+.hc-leg-over { background: #FFF4E0; border: 1px solid #E5A93C; }
+
+/* Timeline */
+.hc-tl-wrap { overflow: auto; max-height: calc(100vh - 320px); border: 1px solid #E5E5E5; border-radius: 6px; background: #FFFFFF; }
+.hc-tl-table { border-collapse: collapse; font-size: 12px; min-width: 100%; }
+.hc-tl-table th, .hc-tl-table td { border: 1px solid #E5E5E5; padding: 0; }
+.hc-tl-table thead th { background: #FAFAFA; padding: 0; font-weight: 500; color: #0A0A0A; text-align: left; position: sticky; top: 0; z-index: 5; font-size: 12px; height: 38px; }
+.hc-tl-table thead th.hc-tl-date-head { width: 130px; min-width: 130px; left: 0; z-index: 6; padding: 10px; }
+.hc-tl-person-head { display: flex; align-items: center; gap: 4px; padding: 6px 8px; height: 100%; cursor: default; user-select: none; }
+.hc-tl-person-head.hc-draggable { cursor: grab; }
+.hc-tl-person-head.hc-draggable:active { cursor: grabbing; }
+.hc-tl-person-handle { color: #A3A3A3; font-size: 14px; line-height: 0.8; cursor: grab; padding: 0 2px; flex-shrink: 0; }
+.hc-tl-person-handle:hover { color: #525252; }
+.hc-tl-person-handle:active { cursor: grabbing; }
+.hc-tl-person-name { flex: 1; font-weight: 500; color: #0A0A0A; }
+.hc-tl-table thead th.hc-drag-over { background: #D7F0E7; box-shadow: inset 4px 0 0 #4FB89E; }
+.hc-tl-table thead th.hc-dragging { opacity: 0.4; }
+.hc-tl-table tbody td.hc-tl-date-cell { background: #FFFFFF; padding: 6px 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #525252; position: sticky; left: 0; z-index: 4; min-width: 130px; border-right: 1px solid #D4D4D4; }
+.hc-tl-cell { width: 64px; min-width: 64px; height: 32px; cursor: pointer; position: relative; transition: background .08s; padding: 2px 4px; vertical-align: top; overflow: hidden; }
+.hc-tl-cell:hover { outline: 2px solid #0A0A0A; outline-offset: -2px; z-index: 2; }
+.hc-tl-cell-text { font-size: 9px; line-height: 1.1; color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.hc-tl-cell.hc-conf { background: #4FB89E; color: #FFFFFF; }
+.hc-tl-cell.hc-conf .hc-tl-cell-text { color: #FFFFFF; }
+.hc-tl-cell.hc-conf-half { background: linear-gradient(to bottom, #4FB89E 50%, #FFFFFF 50%); color: #0A0A0A; }
+.hc-tl-cell.hc-pending { background: #FEE2E7; color: #C62539; border: 1px dashed #E5384F !important; }
+.hc-tl-cell.hc-pending-half { background: linear-gradient(to bottom, #FEE2E7 50%, #FFFFFF 50%); color: #C62539; border: 1px dashed #E5384F !important; }
+.hc-tl-table tr.hc-row-pubhol td.hc-tl-date-cell { background: #FEE2E7; color: #C62539; font-weight: 500; }
+.hc-tl-table tr.hc-row-pubhol .hc-tl-cell { background: #FEE2E7; cursor: default; }
+.hc-tl-table tr.hc-row-pubhol .hc-tl-cell.hc-conf { background: linear-gradient(135deg, #4FB89E 50%, #FEE2E7 50%); }
+.hc-tl-table tr.hc-row-pubhol .hc-tl-cell.hc-pending { background: #FEE2E7; }
+.hc-tl-table tr.hc-row-weekend td.hc-tl-date-cell { background: #FAFAFA; color: #A3A3A3; }
+.hc-tl-table tr.hc-row-weekend .hc-tl-cell { background: #FAFAFA; cursor: default; }
+.hc-tl-table tr.hc-row-overlap td.hc-tl-date-cell { background: #FFF4E0; color: #B07A20; font-weight: 500; }
+.hc-tl-cell-half-icon { position: absolute; top: 1px; right: 2px; font-size: 8px; color: #FFFFFF; font-family: monospace; }
+.hc-tl-cell-pending-icon { position: absolute; bottom: 1px; right: 2px; font-size: 9px; color: #C62539; font-family: monospace; }
+
+/* Calendar */
+.hc-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: #E5E5E5; border: 1px solid #E5E5E5; border-radius: 6px; overflow: hidden; }
+.hc-cal-dh { background: #FAFAFA; padding: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #737373; text-align: center; }
+.hc-cal-cell { background: #FFFFFF; min-height: 110px; padding: 8px; cursor: pointer; transition: background .08s; position: relative; display: flex; flex-direction: column; gap: 4px; }
+.hc-cal-cell:hover { background: #FAFAFA; }
+.hc-cal-cell.hc-cal-out { background: #FAFAFA; color: #A3A3A3; cursor: default; }
+.hc-cal-cell.hc-cal-pubhol { background: #FEE2E7; }
+.hc-cal-cell.hc-cal-overlap { background: #FFF4E0; }
+.hc-cal-cell.hc-cal-weekend { background: #FAFAFA; cursor: default; }
+.hc-cal-day { font-size: 13px; font-weight: 500; color: #0A0A0A; }
+.hc-cal-cell.hc-cal-out .hc-cal-day { color: #A3A3A3; }
+.hc-cal-cell.hc-cal-pubhol .hc-cal-day { color: #C62539; }
+.hc-cal-cell.hc-cal-overlap .hc-cal-day { color: #B07A20; }
+.hc-cal-pubname { font-size: 10px; color: #C62539; font-weight: 500; line-height: 1.2; }
+.hc-cal-pub-zh { font-size: 9px; color: #C62539; font-family: 'JetBrains Mono', monospace; opacity: 0.7; }
+.hc-cal-chips { display: flex; flex-direction: column; gap: 2px; margin-top: auto; }
+.hc-cal-chip { font-size: 10px; padding: 2px 5px; border-radius: 2px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hc-cal-chip-conf { background: #4FB89E; color: #FFFFFF; }
+.hc-cal-chip-pending { background: #FEE2E7; color: #C62539; border: 1px dashed #E5384F; }
+.hc-cal-chip-more { font-size: 10px; color: #525252; padding: 1px 4px; }
+.hc-cal-overlap-badge { position: absolute; top: 4px; right: 4px; background: #E5A93C; color: #FFFFFF; font-size: 9px; padding: 1px 5px; border-radius: 8px; font-weight: 600; }
+
+/* Form */
+.hc-form { padding: 28px; max-width: 720px; }
+.hc-row { margin-bottom: 22px; }
+.hc-row-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hc-checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #525252; cursor: pointer; }
+.hc-checkbox-row input { accent-color: #E5384F; }
+.hc-submit { width: 100%; padding: 12px; font-size: 14px; font-weight: 500; border: 1px solid #E5384F; background: #E5384F; color: #FFFFFF; border-radius: 6px; cursor: pointer; font-family: inherit; }
+.hc-submit:hover { background: #C62539; border-color: #C62539; }
+.hc-submit:disabled { background: #F5F5F5; border-color: #E5E5E5; color: #A3A3A3; cursor: not-allowed; }
+.hc-submit-teal { background: #4FB89E; border-color: #4FB89E; color: #FFFFFF; }
+.hc-submit-teal:hover { background: #3F9E87; border-color: #3F9E87; }
+
+/* Cell editor modal */
+.hc-modal-bg { position: fixed; inset: 0; background: rgba(10,10,10,0.4); z-index: 100; display: flex; align-items: center; justify-content: center; }
+.hc-modal { background: #FFFFFF; border-radius: 8px; padding: 24px; width: 480px; max-width: 90vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+.hc-modal-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+.hc-modal-title { font-size: 18px; font-weight: 600; color: #0A0A0A; margin: 0; }
+.hc-modal-sub { font-size: 12px; color: #737373; margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
+.hc-modal-close { background: none; border: 0; cursor: pointer; color: #737373; font-size: 20px; line-height: 1; padding: 4px; }
+.hc-modal-close:hover { color: #0A0A0A; }
+.hc-modal-body { display: flex; flex-direction: column; gap: 16px; }
+.hc-modal-status { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-family: 'JetBrains Mono', monospace; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+.hc-modal-status-pending { background: #FEE2E7; color: #C62539; border: 1px solid #E5384F; }
+.hc-modal-status-conf { background: #D7F0E7; color: #2E8770; border: 1px solid #4FB89E; }
+.hc-modal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.hc-btn-approve { background: #4FB89E; color: #FFFFFF; border: 1px solid #4FB89E; padding: 9px 16px; font-size: 13px; font-weight: 500; border-radius: 6px; cursor: pointer; font-family: inherit; display: flex; align-items: center; gap: 6px; }
+.hc-btn-approve:hover { background: #3F9E87; }
+.hc-btn-danger { background: #FFFFFF; color: #C62539; border: 1px solid #E5384F; padding: 9px 16px; font-size: 13px; border-radius: 6px; cursor: pointer; font-family: inherit; display: flex; align-items: center; gap: 6px; }
+.hc-btn-danger:hover { background: #FEE2E7; }
+.hc-btn-ghost { background: #FFFFFF; color: #525252; border: 1px solid #E5E5E5; padding: 9px 16px; font-size: 13px; border-radius: 6px; cursor: pointer; font-family: inherit; }
+.hc-btn-ghost:hover { border-color: #A3A3A3; color: #0A0A0A; }
+.hc-modal-readonly-note { background: #FAFAFA; border: 1px solid #E5E5E5; padding: 10px 12px; border-radius: 6px; font-size: 13px; color: #525252; }
+.hc-modal-warn { background: #FEE2E7; border: 1px solid #E5384F; padding: 10px 12px; border-radius: 6px; font-size: 12px; color: #C62539; }
+
+/* Pending list */
+.hc-pending-list { padding: 0; }
+.hc-pending-row { padding: 14px 20px; border-bottom: 1px solid #E5E5E5; display: flex; gap: 16px; align-items: center; }
+.hc-pending-row:last-child { border-bottom: 0; }
+.hc-pending-row:hover { background: #FAFAFA; }
+.hc-pending-date { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0A0A0A; font-weight: 500; width: 110px; flex-shrink: 0; }
+.hc-pending-person { font-size: 14px; color: #0A0A0A; font-weight: 500; flex: 1; min-width: 0; }
+.hc-pending-meta { font-size: 12px; color: #737373; }
+.hc-pending-actions { display: flex; gap: 6px; }
+.hc-pending-actions button { padding: 6px 12px; font-size: 12px; border-radius: 4px; cursor: pointer; font-family: inherit; }
+.hc-pending-approve { background: #4FB89E; color: #FFFFFF; border: 1px solid #4FB89E; }
+.hc-pending-approve:hover { background: #3F9E87; }
+.hc-pending-reject { background: #FFFFFF; color: #C62539; border: 1px solid #E5384F; }
+.hc-pending-reject:hover { background: #FEE2E7; }
+
+/* Tabs (admin) */
+.hc-tabs { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid #E5E5E5; }
+.hc-tab { display: flex; align-items: center; gap: 8px; padding: 12px 16px; font-size: 14px; color: #737373; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; font-family: inherit; }
+.hc-tab:hover { color: #0A0A0A; }
+.hc-tab-active { color: #0A0A0A; border-bottom-color: #E5384F; font-weight: 500; }
+.hc-tab-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A3A3A3; margin-left: 4px; }
+
+/* Admin lists */
+.hc-admin-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; }
+.hc-list-hdr { padding: 10px 16px; border-bottom: 1px solid #E5E5E5; background: #FAFAFA; font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: #737373; }
+.hc-list-scroll { max-height: 500px; overflow-y: auto; }
+.hc-list-row { padding: 12px 16px; border-bottom: 1px solid #E5E5E5; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hc-list-row:last-child { border-bottom: 0; }
+.hc-list-row:hover { background: #FAFAFA; }
+.hc-td-strong { color: #0A0A0A; font-weight: 500; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.hc-td-sub { font-size: 12px; color: #525252; margin-top: 2px; }
+.hc-row-del { background: none; border: 0; color: #A3A3A3; cursor: pointer; padding: 4px; display: flex; align-items: center; }
+.hc-row-del:hover { color: #E5384F; }
+.hc-row-actions { display: flex; gap: 4px; align-items: center; }
+
+/* Roles management */
+.hc-roles-row { padding: 14px 20px; border-bottom: 1px solid #E5E5E5; display: flex; align-items: center; gap: 16px; }
+.hc-roles-row:last-child { border-bottom: 0; }
+.hc-roles-row:hover { background: #FAFAFA; }
+.hc-roles-name { flex: 1; font-size: 14px; color: #0A0A0A; font-weight: 500; }
+.hc-roles-current { display: flex; align-items: center; gap: 6px; }
+.hc-roles-actions { display: flex; gap: 6px; }
+.hc-roles-actions button { padding: 6px 10px; font-size: 11px; border-radius: 4px; cursor: pointer; font-family: inherit; font-weight: 500; }
+.hc-roles-promote-super { background: #FFFFFF; color: #E5384F; border: 1px solid #E5384F; }
+.hc-roles-promote-super:hover { background: #FEE2E7; }
+.hc-roles-promote-admin { background: #FFFFFF; color: #2E8770; border: 1px solid #4FB89E; }
+.hc-roles-promote-admin:hover { background: #D7F0E7; }
+.hc-roles-demote { background: #FFFFFF; color: #525252; border: 1px solid #E5E5E5; }
+.hc-roles-demote:hover { border-color: #A3A3A3; color: #0A0A0A; }
+
+/* Lock */
+.hc-lock { border: 1px solid #E5384F; background: #FEE2E7; padding: 24px; border-radius: 6px; display: flex; gap: 16px; align-items: flex-start; max-width: 520px; }
+.hc-lock-t { font-size: 18px; color: #0A0A0A; margin: 0 0 4px; font-weight: 600; }
+
+/* Audit */
+.hc-adr { padding: 14px 24px; display: flex; align-items: center; gap: 24px; border-bottom: 1px solid #E5E5E5; }
+.hc-adr:last-child { border-bottom: 0; }
+.hc-adr:hover { background: #FAFAFA; }
+.hc-adr-ts { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #737373; width: 140px; flex-shrink: 0; }
+.hc-adr-act { font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 3px 8px; border: 1px solid; width: 130px; text-align: center; flex-shrink: 0; font-weight: 500; letter-spacing: 0.06em; }
+.hc-adr-submit { color: #C62539; border-color: #E5384F; background: #FEE2E7; }
+.hc-adr-approve { color: #2E8770; border-color: #4FB89E; background: #D7F0E7; }
+.hc-adr-reject, .hc-adr-delete { color: #C62539; border-color: #E5384F; background: #FFFFFF; }
+.hc-adr-role { color: #FFFFFF; border-color: #E5384F; background: #E5384F; }
+.hc-adr-other { color: #525252; border-color: #A3A3A3; background: #FAFAFA; }
+.hc-adr-det { font-size: 14px; color: #0A0A0A; flex: 1; min-width: 0; }
+.hc-adr-by { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #737373; flex-shrink: 0; white-space: nowrap; }
+
+/* Toast */
+.hc-toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 16px; font-size: 14px; border: 1px solid; border-radius: 6px; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); z-index: 200; background: #FFFFFF; }
+.hc-toast-ok { border-color: #4FB89E; color: #2E8770; background: #D7F0E7; }
+.hc-toast-err { border-color: #E5384F; color: #C62539; background: #FEE2E7; }
+
+/* Notes */
+.hc-notes-list { padding: 0; }
+.hc-note-row { padding: 14px 20px; border-bottom: 1px solid #E5E5E5; display: flex; gap: 16px; align-items: flex-start; }
+.hc-note-row:last-child { border-bottom: 0; }
+.hc-note-date { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #737373; width: 100px; flex-shrink: 0; padding-top: 2px; }
+.hc-note-text { flex: 1; font-size: 14px; color: #0A0A0A; }
+.hc-note-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A3A3A3; margin-top: 4px; }
+
+.hc-empty { padding: 48px; text-align: center; color: #A3A3A3; font-size: 14px; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #FAFAFA; }
+::-webkit-scrollbar-thumb { background: #E5E5E5; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #A3A3A3; }
+</style>
+</head>
+<body>
+<div id="hc-root" class="hc-wrap"></div>
+
+<script>
+(function() {
+  const root = document.getElementById('hc-root');
+  const STORAGE_KEY = 'hc_data_v3';
+
+  const I = {
+    cal: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    plus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>',
+    shield: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+    crown: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18h20l-2-12-5 6-3-8-3 8-5-6z"/></svg>',
+    activity: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-2.5l-2 7-4-14-2 7H6"/></svg>',
+    note: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+    inbox: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>',
+    users: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>',
+    flag: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
+    chevL: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>',
+    chevR: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>',
+    trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+    check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>',
+    alert: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+    x: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+    shieldLg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E5384F" stroke-width="2" style="flex-shrink:0;margin-top:2px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
+  };
+
+  function easterDate(year) {
+    const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+    const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4), k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const month = Math.floor((h + l - 7 * m + 114) / 31);
+    const day = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(year, month - 1, day);
+  }
+  function addDays(date, days) { const d = new Date(date); d.setDate(d.getDate() + days); return d; }
+
+  const ZH_HOLIDAY_DEFS = [
+    { id: 'zh-newyear', name: "Neujahrstag (New Year's Day)", fixed: '01-01' },
+    { id: 'zh-berchtold', name: "Berchtoldstag", fixed: '01-02' },
+    { id: 'zh-goodfri', name: "Karfreitag (Good Friday)", easterOffset: -2 },
+    { id: 'zh-eastersun', name: "Ostersonntag (Easter Sunday)", easterOffset: 0 },
+    { id: 'zh-eastermon', name: "Ostermontag (Easter Monday)", easterOffset: 1 },
+    { id: 'zh-labour', name: "Tag der Arbeit (Labour Day)", fixed: '05-01' },
+    { id: 'zh-ascension', name: "Auffahrt (Ascension Day)", easterOffset: 39 },
+    { id: 'zh-pentsun', name: "Pfingstsonntag (Pentecost)", easterOffset: 49 },
+    { id: 'zh-pentmon', name: "Pfingstmontag (Whit Monday)", easterOffset: 50 },
+    { id: 'zh-natday', name: "Bundesfeier (Swiss National Day)", fixed: '08-01' },
+    { id: 'zh-xmas', name: "Weihnachtstag (Christmas Day)", fixed: '12-25' },
+    { id: 'zh-stephen', name: "Stephanstag (St. Stephen's Day)", fixed: '12-26' }
+  ];
+
+  function getHolidaysForYear(year) {
+    const easter = easterDate(year);
+    const out = [];
+    ZH_HOLIDAY_DEFS.forEach(def => {
+      let d;
+      if (def.fixed) {
+        const [mm, dd] = def.fixed.split('-').map(Number);
+        d = new Date(year, mm - 1, dd);
+      } else {
+        d = addDays(easter, def.easterOffset);
+      }
+      out.push({ id: def.id + '-' + year, defId: def.id, name: def.name, date: isoDate(d), recurring: true });
+    });
+    state.data.customHolidays.filter(h => h.date.startsWith(year + '-')).forEach(h => out.push(h));
+    return out;
+  }
+
+  // Roles: 'super' | 'admin' | 'user'
+  const SEED = {
+    people: [
+      { id: 'p1', name: 'Anna', role: 'user' },
+      { id: 'p2', name: 'Bruno', role: 'user' },
+      { id: 'p3', name: 'Carla', role: 'user' },
+      { id: 'p4', name: 'David', role: 'admin' },
+      { id: 'p5', name: 'Elena', role: 'user' },
+      { id: 'p6', name: 'Fabio', role: 'user' },
+      { id: 'p7', name: 'Greta', role: 'user' },
+      { id: 'p8', name: 'Hans', role: 'admin' },
+      { id: 'p9', name: 'Iris', role: 'user' },
+      { id: 'p10', name: 'Jonas', role: 'user' },
+      { id: 'p11', name: 'Klara', role: 'user' },
+      { id: 'p12', name: 'Luca', role: 'user' },
+      { id: 'p13', name: 'Mira', role: 'user' },
+      { id: 'p14', name: 'Mattia', role: 'super' }
+    ],
+    columnOrder: ['p14', 'p4', 'p8', 'p1', 'p2', 'p3', 'p5', 'p6', 'p7', 'p9', 'p10', 'p11', 'p12', 'p13'],
+    customHolidays: [],
+    leaves: [
+      { id: 'l1', personId: 'p1', date: '2026-04-07', status: 'confirmed', half: false, text: '', submittedBy: 'p1', submittedAt: '2026-03-15 09:00', approvedBy: 'p14', approvedAt: '2026-03-16 10:00' },
+      { id: 'l2', personId: 'p1', date: '2026-04-08', status: 'confirmed', half: false, text: '', submittedBy: 'p1', submittedAt: '2026-03-15 09:00', approvedBy: 'p14', approvedAt: '2026-03-16 10:00' },
+      { id: 'l3', personId: 'p1', date: '2026-04-09', status: 'confirmed', half: false, text: 'Skiing Verbier', submittedBy: 'p1', submittedAt: '2026-03-15 09:00', approvedBy: 'p14', approvedAt: '2026-03-16 10:00' },
+      { id: 'l4', personId: 'p4', date: '2026-04-07', status: 'confirmed', half: false, text: '', submittedBy: 'p4', submittedAt: '2026-03-20 11:00', approvedBy: 'p14', approvedAt: '2026-03-21 14:00' },
+      { id: 'l5', personId: 'p4', date: '2026-04-08', status: 'confirmed', half: false, text: '', submittedBy: 'p4', submittedAt: '2026-03-20 11:00', approvedBy: 'p14', approvedAt: '2026-03-21 14:00' },
+      { id: 'l6', personId: 'p7', date: '2026-04-10', status: 'confirmed', half: true, text: 'medical', submittedBy: 'p7', submittedAt: '2026-04-08 08:00', approvedBy: 'p4', approvedAt: '2026-04-08 09:30' },
+      { id: 'l7', personId: 'p9', date: '2026-04-13', status: 'pending', half: false, text: 'wedding NL', submittedBy: 'p9', submittedAt: '2026-04-20 12:00' },
+      { id: 'l8', personId: 'p9', date: '2026-04-14', status: 'pending', half: false, text: 'wedding NL', submittedBy: 'p9', submittedAt: '2026-04-20 12:00' },
+      { id: 'l9', personId: 'p9', date: '2026-04-15', status: 'pending', half: false, text: 'wedding NL', submittedBy: 'p9', submittedAt: '2026-04-20 12:00' },
+      { id: 'l10', personId: 'p9', date: '2026-04-16', status: 'pending', half: false, text: 'wedding NL', submittedBy: 'p9', submittedAt: '2026-04-20 12:00' },
+      { id: 'l11', personId: 'p9', date: '2026-04-17', status: 'pending', half: false, text: 'wedding NL', submittedBy: 'p9', submittedAt: '2026-04-20 12:00' },
+      { id: 'l12', personId: 'p2', date: '2026-04-17', status: 'confirmed', half: false, text: '', submittedBy: 'p2', submittedAt: '2026-03-10 10:00', approvedBy: 'p4', approvedAt: '2026-03-10 11:00' },
+      { id: 'l13', personId: 'p14', date: '2026-04-02', status: 'confirmed', half: false, text: 'long weekend', submittedBy: 'p14', submittedAt: '2026-03-25 16:00', approvedBy: 'p14', approvedAt: '2026-03-25 16:00' },
+      { id: 'l14', personId: 'p12', date: '2026-04-13', status: 'confirmed', half: false, text: '', submittedBy: 'p12', submittedAt: '2026-03-30 14:00', approvedBy: 'p8', approvedAt: '2026-03-31 10:00' },
+      { id: 'l15', personId: 'p12', date: '2026-04-14', status: 'pending', half: false, text: 'travel back from Lisbon', submittedBy: 'p12', submittedAt: '2026-04-21 08:00' }
+    ],
+    notes: [
+      { id: 'n1', date: '2026-04-20', text: 'Quarter end review — all hands required', author: 'Mattia', ts: '2026-04-15 10:00' }
+    ],
+    audit: [
+      { id: 'au1', ts: '2026-04-21 08:00', actor: 'Luca', action: 'SUBMIT', detail: 'Luca · 2026-04-14 · travel back from Lisbon' },
+      { id: 'au2', ts: '2026-04-20 12:00', actor: 'Iris', action: 'SUBMIT', detail: 'Iris · 2026-04-13 → 2026-04-17 · wedding NL' }
+    ]
+  };
+
+  function loadData() {
+    try {
+      const s = localStorage.getItem(STORAGE_KEY);
+      if (s) return JSON.parse(s);
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(SEED));
+  }
+  function saveData() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data)); } catch (e) {}
+  }
+
+  const today = new Date();
+  const state = {
+    page: 'overview',
+    activePersonId: 'p14', // default: log in as Mattia (super admin)
+    view: 'timeline',
+    cursorYear: 2026,
+    cursorMonth: 3,
+    addForm: { personId: '', dateStart: '', dateEnd: '', half: false, useRange: false, text: '' },
+    adminTab: 'people',
+    notesNew: { date: '', text: '' },
+    cellEditor: null,
+    drag: null, // { personId } when dragging
+    dragOver: null, // personId of hovered column
+    toast: null,
+    data: loadData()
+  };
+
+  // Repair: ensure columnOrder contains all current people
+  function syncColumnOrder() {
+    const ids = state.data.people.map(p => p.id);
+    state.data.columnOrder = (state.data.columnOrder || []).filter(id => ids.includes(id));
+    ids.forEach(id => { if (!state.data.columnOrder.includes(id)) state.data.columnOrder.push(id); });
+  }
+  syncColumnOrder();
+
+  if (!state.data.people.find(p => p.id === state.activePersonId)) {
+    state.activePersonId = state.data.people[0] ? state.data.people[0].id : null;
+  }
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  function activeUser() { return state.data.people.find(p => p.id === state.activePersonId); }
+  function activeUserName() { const p = activeUser(); return p ? p.name : '?'; }
+  function activeRole() { const p = activeUser(); return p ? p.role : 'user'; }
+  function isAdmin() { const r = activeRole(); return r === 'admin' || r === 'super'; }
+  function isSuper() { return activeRole() === 'super'; }
+  function getOrderedPeople() {
+    return state.data.columnOrder.map(id => state.data.people.find(p => p.id === id)).filter(Boolean);
+  }
+  function countSupers() { return state.data.people.filter(p => p.role === 'super').length; }
+
+  const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  const nowTs = () => { const d = new Date(); return d.toISOString().replace('T', ' ').slice(0, 16); };
+  const pById = (arr, id) => arr.find(x => x.id === id);
+  const pad2 = n => String(n).padStart(2, '0');
+  function isoDate(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function fmtDate(y, m, d) { return y + '-' + pad2(m + 1) + '-' + pad2(d); }
+  function parseDate(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
+  const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const dayShort = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+  function getDaysInMonth(y, m) {
+    const last = new Date(y, m + 1, 0).getDate();
+    return Array.from({ length: last }, (_, i) => i + 1);
+  }
+  function isWeekend(y, m, d) {
+    const dow = new Date(y, m, d).getDay();
+    return dow === 0 || dow === 6;
+  }
+  function getPubHolidayOn(dateStr) {
+    const y = Number(dateStr.split('-')[0]);
+    const all = getHolidaysForYear(y);
+    const found = all.find(h => h.date === dateStr);
+    if (!found) return null;
+    const d = parseDate(dateStr);
+    if (d.getDay() === 0 || d.getDay() === 6) return null;
+    return found;
+  }
+  function getLeavesOn(date) { return state.data.leaves.filter(l => l.date === date); }
+  function isOverlap(date) { return getLeavesOn(date).filter(l => l.status === 'confirmed').length >= 2; }
+  function getPendingLeaves() { return state.data.leaves.filter(l => l.status === 'pending').sort((a, b) => a.date < b.date ? -1 : 1); }
+
+  function roleBadge(role) {
+    if (role === 'super') return '<span class="hc-role-tag hc-role-tag-super">Super Admin</span>';
+    if (role === 'admin') return '<span class="hc-role-tag hc-role-tag-admin">Admin</span>';
+    return '<span class="hc-role-tag hc-role-tag-user">User</span>';
+  }
+
+  // --- Sidebar / Topbar ---
+  function navItem(id, label, icon, opts) {
+    opts = opts || {};
+    const active = state.page === id;
+    let suffix = '';
+    if (opts.bonus) suffix = '<span class="hc-nav-plus">+</span>';
+    if (opts.badge !== undefined && opts.badge > 0) suffix = '<span class="hc-nav-badge">' + opts.badge + '</span>';
+    return '<button class="hc-nav-btn ' + (active ? 'hc-nav-active' : '') + '" data-action="nav" data-page="' + id + '">' + icon + '<span style="flex:1;text-align:left">' + label + '</span>' + suffix + '</button>';
+  }
+  function renderSidebar() {
+    const pendingCount = getPendingLeaves().length;
+    let nav = '';
+    nav += navItem('overview', 'Calendar', I.cal);
+    nav += navItem('add', 'Submit Absence', I.plus);
+    if (isAdmin()) nav += navItem('pending', 'Pending Approvals', I.inbox, { badge: pendingCount });
+    nav += navItem('notes', 'Manual Notes', I.note);
+    if (isAdmin()) nav += navItem('admin', 'Administration', I.shield);
+    if (isSuper()) nav += navItem('roles', 'Role Management', I.crown);
+    nav += navItem('audit', 'Audit Trail', I.activity, { bonus: true });
+
+    return '<aside class="hc-side">' +
+      '<div class="hc-side-head"><div class="hc-brand"><div class="hc-dot"></div><span class="hc-wm">Holiday Calendar</span></div><div class="hc-sub">Zurich Office · ZH</div></div>' +
+      '<nav class="hc-nav">' + nav + '</nav>' +
+      '<div class="hc-session"><div class="hc-ss-label">Active session</div><div class="hc-ss-name">' + esc(activeUserName()) + ' ' + roleBadge(activeRole()) + '</div></div>' +
+    '</aside>';
+  }
+  function renderTopbar() {
+    const ppOpts = state.data.people.map(p => '<option value="' + p.id + '"' + (state.activePersonId === p.id ? ' selected' : '') + '>' + esc(p.name) + ' (' + p.role + ')</option>').join('');
+    return '<div class="hc-topbar">' +
+      '<div class="hc-tb-meta">Banking Operations · Zurich Office Planning</div>' +
+      '<div class="hc-tb-row">' +
+        '<div class="hc-tb-pers"><span style="font-family:JetBrains Mono,monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:#737373">Logged in as</span><select data-bind="active-person">' + ppOpts + '</select></div>' +
+      '</div></div>';
+  }
+
+  function renderLegend() {
+    return '<div class="hc-legend">' +
+      '<div class="hc-leg-item"><div class="hc-leg-swatch hc-leg-pending"></div>Pending approval</div>' +
+      '<div class="hc-leg-item"><div class="hc-leg-swatch hc-leg-conf"></div>Confirmed</div>' +
+      '<div class="hc-leg-item"><div class="hc-leg-swatch hc-leg-pub"></div>ZH public holiday</div>' +
+      '<div class="hc-leg-item"><div class="hc-leg-swatch hc-leg-over"></div>Overlap (2+ confirmed)</div>' +
+      (isAdmin() ? '<div class="hc-leg-item" style="margin-left:auto;color:#737373;font-size:11px">Drag column headers ⋮⋮ to reorder</div>' : '') +
+    '</div>';
+  }
+
+  function renderControls() {
+    return '<div class="hc-ctrls">' +
+      '<div class="hc-month-nav">' +
+        '<button class="hc-month-btn" data-action="month-prev">' + I.chevL + '</button>' +
+        '<div class="hc-month-label">' + monthNames[state.cursorMonth] + ' ' + state.cursorYear + '</div>' +
+        '<button class="hc-month-btn" data-action="month-next">' + I.chevR + '</button>' +
+        '<button class="hc-btn" data-action="month-today" style="margin-left:6px">Today</button>' +
+      '</div>' +
+      '<div style="flex:1"></div>' +
+      '<div class="hc-toggle">' +
+        '<button class="hc-toggle-btn ' + (state.view === 'timeline' ? 'hc-toggle-btn-active' : '') + '" data-action="view" data-v="timeline">Timeline</button>' +
+        '<button class="hc-toggle-btn ' + (state.view === 'calendar' ? 'hc-toggle-btn-active' : '') + '" data-action="view" data-v="calendar">Calendar</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderOverview() {
+    const d = state.data;
+    const totalLeaves = d.leaves.length;
+    const confirmed = d.leaves.filter(l => l.status === 'confirmed').length;
+    const pending = d.leaves.filter(l => l.status === 'pending').length;
+    return '<div class="hc-head"><div><h2 class="hc-h2">Team Absence Calendar<span class="hc-h2-sub">Zurich Office</span></h2><p class="hc-subtitle">' +
+      d.people.length + ' team members · ' + confirmed + ' confirmed · ' + pending + ' pending · ' + totalLeaves + ' total records' +
+      '</p></div></div>' +
+      renderControls() + renderLegend() +
+      (state.view === 'timeline' ? renderTimeline() : renderCalendar());
+  }
+
+  function renderTimeline() {
+    const ordered = getOrderedPeople();
+    const days = getDaysInMonth(state.cursorYear, state.cursorMonth);
+    const adminMode = isAdmin();
+
+    let head = '<thead><tr><th class="hc-tl-date-head">Date</th>';
+    ordered.forEach(p => {
+      const cls = 'hc-tl-person-head' + (adminMode ? ' hc-draggable' : '') + (state.dragOver === p.id ? ' hc-drag-over' : '') + (state.drag && state.drag.personId === p.id ? ' hc-dragging' : '');
+      let inner = '';
+      if (adminMode) inner += '<span class="hc-tl-person-handle" data-action="drag-handle">⋮⋮</span>';
+      inner += '<span class="hc-tl-person-name">' + esc(p.name) + '</span>';
+      if (p.role === 'super') inner += '<span class="hc-role-tag hc-role-tag-super" style="font-size:8px;padding:1px 4px">S</span>';
+      else if (p.role === 'admin') inner += '<span class="hc-role-tag hc-role-tag-admin" style="font-size:8px;padding:1px 4px">A</span>';
+      head += '<th data-person="' + p.id + '" ' + (adminMode ? 'draggable="true"' : '') + '><div class="' + cls + '">' + inner + '</div></th>';
+    });
+    head += '<th style="width:40px;text-align:center;padding:10px">Σ</th></tr></thead>';
+
+    let body = '<tbody>';
+    days.forEach(day => {
+      const dateStr = fmtDate(state.cursorYear, state.cursorMonth, day);
+      const dt = new Date(state.cursorYear, state.cursorMonth, day);
+      const dow = dayShort[dt.getDay()];
+      const weekend = isWeekend(state.cursorYear, state.cursorMonth, day);
+      const pub = getPubHolidayOn(dateStr);
+      const overlap = isOverlap(dateStr);
+      const leavesToday = getLeavesOn(dateStr);
+      const confirmedCount = leavesToday.filter(l => l.status === 'confirmed').reduce((s, l) => s + (l.half ? 0.5 : 1), 0);
+
+      let rowCls = '';
+      if (pub) rowCls = 'hc-row-pubhol';
+      else if (overlap) rowCls = 'hc-row-overlap';
+      else if (weekend) rowCls = 'hc-row-weekend';
+
+      let dateLabel = dow + ' ' + pad2(day) + '/' + pad2(state.cursorMonth + 1);
+      if (pub) dateLabel += ' · ' + esc(pub.name.split('(')[0].trim());
+
+      body += '<tr class="' + rowCls + '"><td class="hc-tl-date-cell" title="' + (pub ? esc(pub.name) + ' (ZH)' : '') + '">' + dateLabel + '</td>';
+      ordered.forEach(p => {
+        const lv = leavesToday.find(l => l.personId === p.id);
+        let cellCls = 'hc-tl-cell';
+        let inner = '';
+        if (lv) {
+          if (lv.status === 'confirmed') cellCls += lv.half ? ' hc-conf-half' : ' hc-conf';
+          else cellCls += lv.half ? ' hc-pending-half' : ' hc-pending';
+          if (lv.text) inner = '<div class="hc-tl-cell-text">' + esc(lv.text) + '</div>';
+          if (lv.half) inner += '<span class="hc-tl-cell-half-icon">½</span>';
+          if (lv.status === 'pending') inner += '<span class="hc-tl-cell-pending-icon">?</span>';
+        }
+        const title = lv ? (p.name + ' · ' + (lv.status === 'confirmed' ? 'Confirmed' : 'Pending') + (lv.half ? ' · ½' : '') + (lv.text ? ' · ' + lv.text : '')) : (p.name + ' · ' + dateStr);
+        body += '<td class="' + cellCls + '" title="' + esc(title) + '" data-action="cell-click" data-date="' + dateStr + '" data-person="' + p.id + '">' + inner + '</td>';
+      });
+      body += '<td style="text-align:center;font-family:monospace;font-size:11px;color:' + (overlap ? '#B07A20' : '#737373') + ';font-weight:' + (overlap ? '600' : 'normal') + '">' + (confirmedCount > 0 ? confirmedCount : '') + '</td>';
+      body += '</tr>';
+    });
+    body += '</tbody>';
+
+    return '<div class="hc-tl-wrap"><table class="hc-tl-table">' + head + body + '</table></div>';
+  }
+
+  function renderCalendar() {
+    const y = state.cursorYear, m = state.cursorMonth;
+    const first = new Date(y, m, 1);
+    const startDow = first.getDay();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const prevMonthDays = new Date(y, m, 0).getDate();
+    const cells = [];
+    for (let i = startDow - 1; i >= 0; i--) {
+      cells.push({ day: prevMonthDays - i, out: true, y: m === 0 ? y - 1 : y, m: m === 0 ? 11 : m - 1 });
+    }
+    for (let dd = 1; dd <= daysInMonth; dd++) cells.push({ day: dd, out: false, y, m });
+    let trailing = 1;
+    while (cells.length % 7 !== 0) cells.push({ day: trailing++, out: true, y: m === 11 ? y + 1 : y, m: m === 11 ? 0 : m + 1 });
+
+    let html = '<div class="hc-cal-grid">';
+    ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(dh => html += '<div class="hc-cal-dh">' + dh + '</div>');
+
+    cells.forEach(c => {
+      const dateStr = fmtDate(c.y, c.m, c.day);
+      const pub = !c.out && getPubHolidayOn(dateStr);
+      const weekend = !c.out && isWeekend(c.y, c.m, c.day);
+      const overlap = !c.out && isOverlap(dateStr);
+      const leavesToday = !c.out ? getLeavesOn(dateStr) : [];
+      const confirmedCount = leavesToday.filter(l => l.status === 'confirmed').length;
+
+      let cls = 'hc-cal-cell';
+      if (c.out) cls += ' hc-cal-out';
+      else if (pub) cls += ' hc-cal-pubhol';
+      else if (overlap) cls += ' hc-cal-overlap';
+      else if (weekend) cls += ' hc-cal-weekend';
+
+      html += '<div class="' + cls + '"' + (c.out || weekend ? '' : ' data-action="cal-cell" data-date="' + dateStr + '"') + '>';
+      html += '<div class="hc-cal-day">' + c.day + '</div>';
+      if (pub) html += '<div class="hc-cal-pubname">' + esc(pub.name.split('(')[0].trim()) + '</div><div class="hc-cal-pub-zh">ZH OFFICE</div>';
+      if (overlap && !pub) html += '<div class="hc-cal-overlap-badge">' + confirmedCount + '×</div>';
+      if (leavesToday.length > 0 && !c.out) {
+        html += '<div class="hc-cal-chips">';
+        leavesToday.slice(0, 3).forEach(lv => {
+          const person = pById(state.data.people, lv.personId);
+          if (!person) return;
+          const cc = lv.status === 'confirmed' ? 'hc-cal-chip-conf' : 'hc-cal-chip-pending';
+          const label = esc(person.name) + (lv.text ? ' · ' + esc(lv.text) : '') + (lv.half ? ' ½' : '');
+          html += '<div class="hc-cal-chip ' + cc + '" title="' + esc(person.name) + ' · ' + lv.status + (lv.text ? ' · ' + lv.text : '') + (lv.half ? ' · ½' : '') + '">' + label + '</div>';
+        });
+        if (leavesToday.length > 3) html += '<div class="hc-cal-chip-more">+' + (leavesToday.length - 3) + ' more</div>';
+        html += '</div>';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  // --- Submit ---
+  function renderAdd() {
+    const d = state.data;
+    const af = state.addForm;
+    let personField = '';
+    if (isAdmin()) {
+      const pplOpts = d.people.map(p => '<option value="' + p.id + '"' + (af.personId === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('');
+      personField = '<select class="hc-sel hc-inp-wide" data-bind="add-person"><option value="">Select person…</option>' + pplOpts + '</select>';
+    } else {
+      const me = activeUser();
+      personField = '<input class="hc-inp hc-inp-wide" value="' + esc(me ? me.name : '?') + '" disabled style="background:#FAFAFA"/><div style="font-size:11px;color:#737373;margin-top:6px;font-family:JetBrains Mono,monospace">Submitting as yourself · admin will approve</div>';
+      af.personId = state.activePersonId;
+    }
+    const canSubmit = af.personId && af.dateStart && (!af.useRange || af.dateEnd);
+    const submitLabel = isAdmin() ? 'Save & Auto-Approve' : 'Submit for Approval';
+
+    return '<div class="hc-head"><div><h2 class="hc-h2">Submit Absence</h2><p class="hc-subtitle">' +
+      (isAdmin() ? 'As admin, your submissions are auto-approved.' : 'Anyone can submit. An admin will review and approve.') +
+      '</p></div></div>' +
+      '<div class="hc-card hc-form">' +
+        '<div class="hc-row"><div class="hc-label"><span class="hc-label-n">01</span><span>Person</span></div>' + personField + '</div>' +
+        '<div class="hc-row"><div class="hc-label"><span class="hc-label-n">02</span><span>Date</span></div>' +
+          '<label class="hc-checkbox-row" style="margin-bottom:10px"><input type="checkbox" data-bind="add-range"' + (af.useRange ? ' checked' : '') + '> Use date range</label>' +
+          (af.useRange
+            ? '<div class="hc-row-2col"><input type="date" class="hc-inp" data-bind="add-start" value="' + esc(af.dateStart) + '"/><input type="date" class="hc-inp" data-bind="add-end" value="' + esc(af.dateEnd) + '"/></div>'
+            : '<input type="date" class="hc-inp hc-inp-wide" data-bind="add-start" value="' + esc(af.dateStart) + '"/>'
+          ) +
+        '</div>' +
+        (!af.useRange ? '<div class="hc-row"><label class="hc-checkbox-row"><input type="checkbox" data-bind="add-half"' + (af.half ? ' checked' : '') + '> Half day</label></div>' : '') +
+        '<div class="hc-row"><div class="hc-label"><span class="hc-label-n">03</span><span>Note (optional)</span></div>' +
+          '<input class="hc-inp hc-inp-wide" data-bind="add-text" value="' + esc(af.text) + '" placeholder="e.g. funeral, travel back, medical, skiing trip"/>' +
+        '</div>' +
+        '<button class="hc-submit ' + (isAdmin() ? 'hc-submit-teal' : '') + '" data-action="submit-leave"' + (canSubmit ? '' : ' disabled') + '>' + submitLabel + '</button>' +
+      '</div>';
+  }
+
+  function renderPending() {
+    if (!isAdmin()) {
+      return '<div class="hc-head"><div><h2 class="hc-h2">Pending Approvals</h2></div></div>' +
+        '<div class="hc-lock">' + I.shieldLg + '<div><h3 class="hc-lock-t">Admin access required</h3><p class="hc-subtitle">Only admins (or super admin) can review and approve absence requests.</p></div></div>';
+    }
+    const pendings = getPendingLeaves();
+    return '<div class="hc-head"><div><h2 class="hc-h2">Pending Approvals</h2><p class="hc-subtitle">' + pendings.length + ' request' + (pendings.length === 1 ? '' : 's') + ' waiting for review.</p></div></div>' +
+      '<div class="hc-card hc-pending-list">' +
+        (pendings.length === 0 ? '<div class="hc-empty">All caught up. No pending requests.</div>' :
+          pendings.map(lv => {
+            const p = pById(state.data.people, lv.personId);
+            return '<div class="hc-pending-row">' +
+              '<div class="hc-pending-date">' + esc(lv.date) + '</div>' +
+              '<div class="hc-pending-person">' + esc(p ? p.name : '?') +
+                '<div class="hc-pending-meta">' + (lv.half ? '½ day · ' : '') + (lv.text ? esc(lv.text) + ' · ' : '') + 'submitted ' + esc(lv.submittedAt || '?') + '</div>' +
+              '</div>' +
+              '<div class="hc-pending-actions">' +
+                '<button class="hc-pending-approve" data-action="approve-leave" data-id="' + lv.id + '">' + I.check + ' Approve</button>' +
+                '<button class="hc-pending-reject" data-action="reject-leave" data-id="' + lv.id + '">' + I.x + ' Reject</button>' +
+              '</div>' +
+            '</div>';
+          }).join('')
+        ) +
+      '</div>';
+  }
+
+  function renderNotes() {
+    const d = state.data;
+    const nn = state.notesNew;
+    const sortedNotes = d.notes.slice().sort((a, b) => a.date < b.date ? 1 : -1);
+    return '<div class="hc-head"><div><h2 class="hc-h2">Manual Notes</h2><p class="hc-subtitle">Annotations for specific dates. Visible to everyone.</p></div></div>' +
+      '<div class="hc-card" style="padding:20px;margin-bottom:20px">' +
+        '<div class="hc-label" style="margin-bottom:10px">Add new note</div>' +
+        '<div class="hc-row-2col" style="margin-bottom:10px">' +
+          '<input type="date" class="hc-inp" data-bind="note-date" value="' + esc(nn.date) + '"/>' +
+          '<input type="text" class="hc-inp" data-bind="note-text" value="' + esc(nn.text) + '" placeholder="Note text…"/>' +
+        '</div>' +
+        '<button class="hc-submit" data-action="add-note"' + ((nn.date && nn.text) ? '' : ' disabled') + ' style="max-width:200px">Add note</button>' +
+      '</div>' +
+      '<div class="hc-card hc-notes-list">' +
+        (sortedNotes.length === 0 ? '<div class="hc-empty">No notes yet.</div>' :
+          sortedNotes.map(n => '<div class="hc-note-row">' +
+            '<div class="hc-note-date">' + esc(n.date) + '</div>' +
+            '<div class="hc-note-text">' + esc(n.text) + '<div class="hc-note-meta">added by ' + esc(n.author) + ' · ' + esc(n.ts) + '</div></div>' +
+            (isAdmin() ? '<button class="hc-row-del" data-action="del-note" data-id="' + n.id + '" title="Delete">' + I.trash + '</button>' : '') +
+          '</div>').join('')
+        ) +
+      '</div>';
+  }
+
+  function renderAdmin() {
+    if (!isAdmin()) {
+      return '<div class="hc-head"><div><h2 class="hc-h2">Administration</h2></div></div>' +
+        '<div class="hc-lock">' + I.shieldLg + '<div><h3 class="hc-lock-t">Admin access required</h3><p class="hc-subtitle">This page is restricted to admins.</p></div></div>';
+    }
+    const d = state.data;
+    const tabs = [
+      { id: 'people', label: 'People', icon: I.users, count: d.people.length },
+      { id: 'pub', label: 'Public Holidays (' + state.cursorYear + ')', icon: I.flag, count: getHolidaysForYear(state.cursorYear).length }
+    ];
+
+    let listHtml = '', formHtml = '';
+    if (state.adminTab === 'people') {
+      listHtml = d.people.map(p => '<div class="hc-list-row"><div><div class="hc-td-strong">' + esc(p.name) + ' ' + roleBadge(p.role) + '</div></div>' +
+        '<button class="hc-row-del" data-action="del-person" data-id="' + p.id + '" title="Delete">' + I.trash + '</button>' +
+        '</div>').join('');
+      formHtml = '<input class="hc-inp hc-inp-wide" id="adm-name" placeholder="Person name"/><div style="font-size:11px;color:#737373;margin-top:6px;font-family:JetBrains Mono,monospace">New people are added as standard users. Promote via Role Management (super admin only).</div><button class="hc-submit" data-action="add-person" style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px">' + I.plus + 'Add person</button>';
+    } else {
+      const yearHols = getHolidaysForYear(state.cursorYear).slice().sort((a, b) => a.date < b.date ? -1 : 1);
+      listHtml = yearHols.map(h => {
+        const isRecurring = h.recurring;
+        const dt = parseDate(h.date);
+        const onWeekend = dt.getDay() === 0 || dt.getDay() === 6;
+        return '<div class="hc-list-row"><div><div class="hc-td-strong">' + esc(h.name) + (isRecurring ? ' <span style="font-size:10px;color:#737373;font-family:JetBrains Mono,monospace;font-weight:400">RECURRING</span>' : '') + '</div>' +
+          '<div class="hc-td-sub">' + esc(h.date) + (onWeekend ? ' · falls on weekend, not highlighted' : '') + '</div></div>' +
+          (isRecurring ? '<span style="font-size:11px;color:#A3A3A3;padding:6px">auto</span>' : '<button class="hc-row-del" data-action="del-pub" data-id="' + h.id + '" title="Delete">' + I.trash + '</button>') +
+          '</div>';
+      }).join('');
+      formHtml = '<div style="font-size:12px;color:#737373;margin-bottom:10px">Standard ZH holidays repeat automatically every year. Add custom one-off holidays here.</div>' +
+        '<input type="date" class="hc-inp hc-inp-wide" id="adm-pub-date"/><input class="hc-inp hc-inp-wide" id="adm-pub-name" placeholder="Holiday name" style="margin-top:10px"/><button class="hc-submit" data-action="add-pub" style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px">' + I.plus + 'Add custom holiday</button>';
+    }
+
+    return '<div class="hc-head"><div><h2 class="hc-h2">Administration</h2><p class="hc-subtitle">Manage people and public holidays.</p></div></div>' +
+      '<div class="hc-tabs">' +
+        tabs.map(t => '<button class="hc-tab ' + (state.adminTab === t.id ? 'hc-tab-active' : '') + '" data-action="admin-tab" data-tab="' + t.id + '">' + t.icon + t.label + '<span class="hc-tab-count">' + t.count + '</span></button>').join('') +
+      '</div>' +
+      '<div class="hc-admin-grid">' +
+        '<div class="hc-card"><div class="hc-list-hdr">Current ' + (state.adminTab === 'people' ? 'people' : 'public holidays for ' + state.cursorYear) + '</div><div class="hc-list-scroll">' + listHtml + '</div></div>' +
+        '<div class="hc-card" style="padding:20px;align-self:start"><div class="hc-label" style="margin-bottom:14px">' + (state.adminTab === 'people' ? 'Add new person' : 'Add custom holiday') + '</div>' + formHtml + '</div>' +
+      '</div>';
+  }
+
+  function renderRoles() {
+    if (!isSuper()) {
+      return '<div class="hc-head"><div><h2 class="hc-h2">Role Management</h2></div></div>' +
+        '<div class="hc-lock">' + I.shieldLg + '<div><h3 class="hc-lock-t">Super Admin access required</h3><p class="hc-subtitle">Only super admins can promote/demote roles.</p></div></div>';
+    }
+    const d = state.data;
+    const supers = countSupers();
+
+    return '<div class="hc-head"><div><h2 class="hc-h2">Role Management</h2><p class="hc-subtitle">Promote or demote team members. ' + supers + ' super admin' + (supers === 1 ? '' : 's') + ' · ' + d.people.filter(p => p.role === 'admin').length + ' admin' + (d.people.filter(p => p.role === 'admin').length === 1 ? '' : 's') + ' · ' + d.people.filter(p => p.role === 'user').length + ' standard.</p></div></div>' +
+      (supers === 1 ? '<div class="hc-modal-warn" style="margin-bottom:16px">Only one super admin remains. Demoting them would lock everyone out of role management permanently.</div>' : '') +
+      '<div class="hc-card">' +
+        d.people.map(p => {
+          const isMe = p.id === state.activePersonId;
+          let actions = '';
+          if (p.role === 'super') {
+            actions = '<button class="hc-roles-demote" data-action="demote-super" data-id="' + p.id + '">Demote to admin</button>';
+          } else if (p.role === 'admin') {
+            actions = '<button class="hc-roles-promote-super" data-action="promote-super" data-id="' + p.id + '">' + I.crown + ' Promote to super</button>' +
+                      '<button class="hc-roles-demote" data-action="demote-user" data-id="' + p.id + '">Demote to user</button>';
+          } else {
+            actions = '<button class="hc-roles-promote-admin" data-action="promote-admin" data-id="' + p.id + '">' + I.shield + ' Promote to admin</button>' +
+                      '<button class="hc-roles-promote-super" data-action="promote-super" data-id="' + p.id + '">' + I.crown + ' Promote to super</button>';
+          }
+          return '<div class="hc-roles-row">' +
+            '<div class="hc-roles-name">' + esc(p.name) + (isMe ? ' <span style="font-size:11px;color:#737373;font-weight:400">(you)</span>' : '') + '</div>' +
+            '<div class="hc-roles-current">' + roleBadge(p.role) + '</div>' +
+            '<div class="hc-roles-actions">' + actions + '</div>' +
+          '</div>';
+        }).join('') +
+      '</div>';
+  }
+
+  function renderAudit() {
+    const d = state.data;
+    return '<div class="hc-head"><div><h2 class="hc-h2">Audit Trail</h2><p class="hc-subtitle">Every submission, approval, role change, and edit is logged.</p></div></div>' +
+      '<div class="hc-card">' +
+        (d.audit.length === 0
+          ? '<div class="hc-empty">No audit records yet.</div>'
+          : d.audit.slice().reverse().map(a => {
+              let cls = 'hc-adr-other';
+              if (a.action === 'SUBMIT') cls = 'hc-adr-submit';
+              else if (a.action === 'APPROVE') cls = 'hc-adr-approve';
+              else if (a.action === 'REJECT' || a.action === 'DELETE') cls = 'hc-adr-reject';
+              else if (a.action.startsWith('ROLE_')) cls = 'hc-adr-role';
+              return '<div class="hc-adr"><span class="hc-adr-ts">' + esc(a.ts) + '</span><span class="hc-adr-act ' + cls + '">' + esc(a.action) + '</span><span class="hc-adr-det">' + esc(a.detail) + '</span><span class="hc-adr-by">by ' + esc(a.actor) + '</span></div>';
+            }).join('')
+        ) +
+      '</div>';
+  }
+
+  function renderCellEditor() {
+    const ce = state.cellEditor;
+    if (!ce) return '';
+    const person = pById(state.data.people, ce.personId);
+    if (!person) return '';
+    const lv = state.data.leaves.find(l => l.personId === ce.personId && l.date === ce.date);
+    const isOwn = ce.personId === state.activePersonId;
+    const adminMode = isAdmin();
+    // Per requirement: tutti possono scrivere note nelle PROPRIE celle, solo admin in altrui
+    const canEditText = adminMode || isOwn;
+
+    const dt = parseDate(ce.date);
+    const dateLabel = dayShort[dt.getDay()] + ' ' + ce.date;
+
+    let body = '';
+    if (lv) {
+      const statusBadge = lv.status === 'confirmed'
+        ? '<span class="hc-modal-status hc-modal-status-conf">' + I.check + ' Confirmed</span>'
+        : '<span class="hc-modal-status hc-modal-status-pending">Pending</span>';
+      body = '<div>' + statusBadge + (lv.half ? ' <span style="font-size:12px;color:#737373;margin-left:8px">half day</span>' : '') + '</div>';
+      if (canEditText) {
+        body += '<div><div class="hc-label">Note</div><input class="hc-inp hc-inp-wide" id="ce-text" value="' + esc(lv.text || '') + '" placeholder="Add free-text note (e.g. funeral, travel back)"/></div>';
+      } else {
+        body += '<div><div class="hc-label">Note</div>' +
+          (lv.text ? '<div class="hc-modal-readonly-note">' + esc(lv.text) + '</div>' : '<div style="font-size:13px;color:#A3A3A3">No note. Only ' + esc(person.name) + ' or an admin can add one.</div>') +
+        '</div>';
+      }
+      body += '<div style="font-size:12px;color:#737373;font-family:JetBrains Mono,monospace">submitted by ' + esc((pById(state.data.people, lv.submittedBy) || {}).name || '?') + ' · ' + esc(lv.submittedAt || '?') +
+        (lv.approvedAt ? ' · approved by ' + esc((pById(state.data.people, lv.approvedBy) || {}).name || '?') + ' · ' + esc(lv.approvedAt) : '') + '</div>';
+
+      let actions = '';
+      if (canEditText) actions += '<button class="hc-btn-ghost" data-action="ce-save-text" data-id="' + lv.id + '">Save note</button>';
+      if (adminMode && lv.status === 'pending') {
+        actions += '<button class="hc-btn-approve" data-action="ce-approve" data-id="' + lv.id + '">' + I.check + ' Approve</button>';
+        actions += '<button class="hc-btn-danger" data-action="ce-reject" data-id="' + lv.id + '">' + I.x + ' Reject</button>';
+      }
+      if (adminMode || isOwn) actions += '<button class="hc-btn-danger" data-action="ce-delete" data-id="' + lv.id + '">' + I.trash + ' Delete</button>';
+      body += '<div class="hc-modal-actions">' + actions + '</div>';
+    } else {
+      const allowSubmit = adminMode || isOwn;
+      if (!allowSubmit) {
+        body = '<div style="color:#737373;font-size:13px">No absence on this date. Only ' + esc(person.name) + ' or an admin can submit one.</div>';
+      } else {
+        body = '<div style="color:#525252;font-size:13px">No absence on this date yet. Submit one for ' + esc(person.name) + ':</div>' +
+          '<div><div class="hc-label">Note (optional)</div><input class="hc-inp hc-inp-wide" id="ce-text" placeholder="e.g. funeral, travel, medical"/></div>' +
+          '<label class="hc-checkbox-row"><input type="checkbox" id="ce-half"> Half day</label>' +
+          '<div class="hc-modal-actions">' +
+            '<button class="hc-btn-approve" data-action="ce-create" data-person="' + ce.personId + '" data-date="' + ce.date + '">' +
+              (adminMode ? I.check + ' Save & Auto-Approve' : I.plus + ' Submit for Approval') +
+            '</button>' +
+          '</div>';
+      }
+    }
+
+    return '<div class="hc-modal-bg" data-action="ce-bg-click">' +
+      '<div class="hc-modal" data-stop="1">' +
+        '<div class="hc-modal-head">' +
+          '<div><h3 class="hc-modal-title">' + esc(person.name) + ' ' + roleBadge(person.role) + '</h3><div class="hc-modal-sub">' + esc(dateLabel) + '</div></div>' +
+          '<button class="hc-modal-close" data-action="ce-close">&times;</button>' +
+        '</div>' +
+        '<div class="hc-modal-body">' + body + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderPage() {
+    if (state.page === 'overview') return renderOverview();
+    if (state.page === 'add') return renderAdd();
+    if (state.page === 'pending') return renderPending();
+    if (state.page === 'notes') return renderNotes();
+    if (state.page === 'admin') return renderAdmin();
+    if (state.page === 'roles') return renderRoles();
+    if (state.page === 'audit') return renderAudit();
+    return '';
+  }
+
+  function render() {
+    syncColumnOrder();
+    root.innerHTML = renderSidebar() +
+      '<main class="hc-main">' + renderTopbar() +
+        '<div class="hc-content">' + renderPage() + '</div>' +
+      '</main>';
+    const oldM = document.getElementById('hc-modal-host');
+    if (oldM) oldM.remove();
+    if (state.cellEditor) {
+      const host = document.createElement('div');
+      host.id = 'hc-modal-host';
+      host.innerHTML = renderCellEditor();
+      document.body.appendChild(host);
+      setTimeout(() => { const ti = document.getElementById('ce-text'); if (ti) ti.focus(); }, 50);
+    }
+    const oldT = document.getElementById('hc-toast');
+    if (oldT) oldT.remove();
+    if (state.toast) {
+      const t = document.createElement('div');
+      t.id = 'hc-toast';
+      t.className = 'hc-toast ' + (state.toast.kind === 'error' ? 'hc-toast-err' : 'hc-toast-ok');
+      t.innerHTML = (state.toast.kind === 'error' ? I.alert : I.check) + '<span>' + esc(state.toast.message) + '</span>';
+      document.body.appendChild(t);
+    }
+    attachDragListeners();
+  }
+
+  let toastTimer = null;
+  function showToast(msg, kind) {
+    state.toast = { message: msg, kind: kind || 'ok' };
+    render();
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { state.toast = null; render(); }, 3500);
+  }
+
+  // --- Drag & drop columns ---
+  function attachDragListeners() {
+    if (!isAdmin() || state.page !== 'overview' || state.view !== 'timeline') return;
+    const headers = document.querySelectorAll('.hc-tl-table thead th[data-person]');
+    headers.forEach(th => {
+      th.addEventListener('dragstart', function(e) {
+        state.drag = { personId: th.dataset.person };
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', th.dataset.person);
+        th.classList.add('hc-dragging');
+      });
+      th.addEventListener('dragend', function() {
+        state.drag = null; state.dragOver = null;
+        document.querySelectorAll('.hc-drag-over').forEach(el => el.classList.remove('hc-drag-over'));
+        document.querySelectorAll('.hc-dragging').forEach(el => el.classList.remove('hc-dragging'));
+      });
+      th.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        if (state.drag && state.drag.personId !== th.dataset.person) {
+          document.querySelectorAll('.hc-drag-over').forEach(el => el.classList.remove('hc-drag-over'));
+          th.classList.add('hc-drag-over');
+        }
+      });
+      th.addEventListener('dragleave', function() { th.classList.remove('hc-drag-over'); });
+      th.addEventListener('drop', function(e) {
+        e.preventDefault();
+        const fromId = state.drag ? state.drag.personId : e.dataTransfer.getData('text/plain');
+        const toId = th.dataset.person;
+        if (!fromId || fromId === toId) return;
+        const order = state.data.columnOrder.slice();
+        const fromIdx = order.indexOf(fromId);
+        const toIdx = order.indexOf(toId);
+        if (fromIdx < 0 || toIdx < 0) return;
+        order.splice(fromIdx, 1);
+        order.splice(toIdx, 0, fromId);
+        state.data.columnOrder = order;
+        const fromName = (pById(state.data.people, fromId) || {}).name || '?';
+        const toName = (pById(state.data.people, toId) || {}).name || '?';
+        logAudit('REORDER', fromName + ' moved before ' + toName);
+        saveData();
+        showToast('Column reordered.', 'ok');
+      });
+    });
+  }
+
+  function logAudit(action, detail) {
+    state.data.audit.push({ id: uid('au'), ts: nowTs(), actor: activeUserName(), action, detail });
+  }
+
+  function submitLeave() {
+    const af = state.addForm;
+    if (!af.personId || !af.dateStart) return;
+    const person = pById(state.data.people, af.personId);
+    if (!person) return;
+    const startD = parseDate(af.dateStart);
+    const endD = af.useRange && af.dateEnd ? parseDate(af.dateEnd) : startD;
+    if (endD < startD) { showToast('End date before start date.', 'error'); return; }
+    const adminMode = isAdmin();
+    let added = 0, skipped = 0;
+    const cur = new Date(startD);
+    while (cur <= endD) {
+      const ds = isoDate(cur);
+      const dow = cur.getDay();
+      if (dow !== 0 && dow !== 6) {
+        const dup = state.data.leaves.find(l => l.personId === af.personId && l.date === ds);
+        if (dup) skipped++;
+        else {
+          const lv = {
+            id: uid('l'), personId: af.personId, date: ds,
+            status: adminMode ? 'confirmed' : 'pending',
+            half: af.useRange ? false : af.half,
+            text: af.text || '',
+            submittedBy: state.activePersonId,
+            submittedAt: nowTs()
+          };
+          if (adminMode) { lv.approvedBy = state.activePersonId; lv.approvedAt = nowTs(); }
+          state.data.leaves.push(lv);
+          added++;
+        }
+      }
+      cur.setDate(cur.getDate() + 1);
+    }
+    if (added > 0) {
+      const detail = person.name + ' · ' + af.dateStart + (af.useRange && af.dateEnd && af.dateEnd !== af.dateStart ? ' → ' + af.dateEnd : '') + (af.text ? ' · ' + af.text : '');
+      logAudit(adminMode ? 'APPROVE' : 'SUBMIT', detail);
+    }
+    saveData();
+    state.addForm = { personId: '', dateStart: '', dateEnd: '', half: false, useRange: false, text: '' };
+    let msg = added + ' day' + (added === 1 ? '' : 's') + ' ' + (adminMode ? 'saved' : 'submitted');
+    if (skipped > 0) msg += ' · ' + skipped + ' skipped';
+    showToast(msg, added > 0 ? 'ok' : 'error');
+    if (added > 0) state.page = 'overview';
+  }
+
+  function approveLeave(id) {
+    if (!isAdmin()) { showToast('Only admins can approve.', 'error'); return; }
+    const lv = state.data.leaves.find(l => l.id === id);
+    if (!lv) return;
+    lv.status = 'confirmed';
+    lv.approvedBy = state.activePersonId;
+    lv.approvedAt = nowTs();
+    const p = pById(state.data.people, lv.personId);
+    logAudit('APPROVE', (p ? p.name : '?') + ' · ' + lv.date + (lv.text ? ' · ' + lv.text : ''));
+    saveData();
+    showToast('Approved.', 'ok');
+  }
+  function rejectLeave(id) {
+    if (!isAdmin()) { showToast('Only admins can reject.', 'error'); return; }
+    const lv = state.data.leaves.find(l => l.id === id);
+    if (!lv) return;
+    state.data.leaves = state.data.leaves.filter(l => l.id !== id);
+    const p = pById(state.data.people, lv.personId);
+    logAudit('REJECT', (p ? p.name : '?') + ' · ' + lv.date + (lv.text ? ' · ' + lv.text : ''));
+    saveData();
+    showToast('Rejected.', 'ok');
+  }
+  function deleteLeave(id) {
+    const lv = state.data.leaves.find(l => l.id === id);
+    if (!lv) return;
+    if (!isAdmin() && lv.personId !== state.activePersonId) { showToast('Only admin or owner can delete.', 'error'); return; }
+    state.data.leaves = state.data.leaves.filter(l => l.id !== id);
+    const p = pById(state.data.people, lv.personId);
+    logAudit('DELETE', (p ? p.name : '?') + ' · ' + lv.date);
+    saveData();
+    showToast('Deleted.', 'ok');
+  }
+  function saveLeaveText(id) {
+    const lv = state.data.leaves.find(l => l.id === id);
+    if (!lv) return;
+    if (!isAdmin() && lv.personId !== state.activePersonId) { showToast('Cannot edit notes on others’ cells.', 'error'); return; }
+    const el = document.getElementById('ce-text');
+    if (!el) return;
+    const newText = el.value.trim();
+    if (newText === (lv.text || '')) return;
+    lv.text = newText;
+    const p = pById(state.data.people, lv.personId);
+    logAudit('EDIT_NOTE', (p ? p.name : '?') + ' · ' + lv.date + ' · "' + newText + '"');
+    saveData();
+    showToast('Note saved.', 'ok');
+  }
+  function createLeaveFromModal(personId, date) {
+    const adminMode = isAdmin();
+    const isOwn = personId === state.activePersonId;
+    if (!adminMode && !isOwn) { showToast('Cannot submit for others.', 'error'); return; }
+    const textEl = document.getElementById('ce-text');
+    const halfEl = document.getElementById('ce-half');
+    const text = textEl ? textEl.value.trim() : '';
+    const half = halfEl ? halfEl.checked : false;
+    const lv = {
+      id: uid('l'), personId, date,
+      status: adminMode ? 'confirmed' : 'pending',
+      half, text,
+      submittedBy: state.activePersonId,
+      submittedAt: nowTs()
+    };
+    if (adminMode) { lv.approvedBy = state.activePersonId; lv.approvedAt = nowTs(); }
+    state.data.leaves.push(lv);
+    const p = pById(state.data.people, personId);
+    logAudit(adminMode ? 'APPROVE' : 'SUBMIT', (p ? p.name : '?') + ' · ' + date + (text ? ' · ' + text : '') + (half ? ' · ½' : ''));
+    saveData();
+    showToast(adminMode ? 'Saved & approved.' : 'Submitted for approval.', 'ok');
+  }
+
+  function handleCellClick(dateStr, personId) {
+    const pub = getPubHolidayOn(dateStr);
+    if (pub) { showToast('ZH public holiday: ' + pub.name, 'ok'); return; }
+    const dt = parseDate(dateStr);
+    if (dt.getDay() === 0 || dt.getDay() === 6) return;
+    state.cellEditor = { date: dateStr, personId };
+    render();
+  }
+  function handleCalCellClick(dateStr) {
+    const pub = getPubHolidayOn(dateStr);
+    if (pub) { showToast('ZH public holiday: ' + pub.name, 'ok'); return; }
+    const dt = parseDate(dateStr);
+    if (dt.getDay() === 0 || dt.getDay() === 6) return;
+    state.cellEditor = { date: dateStr, personId: state.activePersonId };
+    render();
+  }
+
+  function addNote() {
+    const nn = state.notesNew;
+    if (!nn.date || !nn.text) return;
+    state.data.notes.push({ id: uid('n'), date: nn.date, text: nn.text, author: activeUserName(), ts: nowTs() });
+    logAudit('ADD_NOTE', nn.date + ' · ' + nn.text.slice(0, 50));
+    saveData();
+    state.notesNew = { date: '', text: '' };
+    showToast('Note added.', 'ok');
+  }
+  function delNote(id) {
+    if (!isAdmin()) { showToast('Only admin can delete notes.', 'error'); return; }
+    const n = state.data.notes.find(x => x.id === id);
+    if (!n) return;
+    state.data.notes = state.data.notes.filter(x => x.id !== id);
+    logAudit('DEL_NOTE', n.date);
+    saveData();
+    showToast('Note removed.', 'ok');
+  }
+  function addPerson() {
+    if (!isAdmin()) return;
+    const el = document.getElementById('adm-name');
+    if (!el) return;
+    const v = el.value.trim();
+    if (!v) { showToast('Name required.', 'error'); return; }
+    const newP = { id: uid('p'), name: v, role: 'user' };
+    state.data.people.push(newP);
+    state.data.columnOrder.push(newP.id);
+    logAudit('ADD_PERSON', v);
+    saveData();
+    showToast('Person "' + v + '" added.', 'ok');
+  }
+  function delPerson(id) {
+    if (!isAdmin()) return;
+    const p = pById(state.data.people, id);
+    if (!p) return;
+    if (p.role === 'super' && countSupers() === 1) { showToast('Cannot delete the only super admin.', 'error'); return; }
+    if (!confirm('Delete ' + p.name + '? All their absences will also be removed.')) return;
+    state.data.people = state.data.people.filter(x => x.id !== id);
+    state.data.leaves = state.data.leaves.filter(l => l.personId !== id);
+    state.data.columnOrder = state.data.columnOrder.filter(x => x !== id);
+    logAudit('DEL_PERSON', p.name);
+    saveData();
+    showToast('Person "' + p.name + '" removed.', 'ok');
+  }
+  function addPub() {
+    if (!isAdmin()) return;
+    const dEl = document.getElementById('adm-pub-date');
+    const nEl = document.getElementById('adm-pub-name');
+    const dv = dEl ? dEl.value : '';
+    const nv = nEl ? nEl.value.trim() : '';
+    if (!dv || !nv) { showToast('Date and name required.', 'error'); return; }
+    state.data.customHolidays.push({ id: uid('h'), date: dv, name: nv, recurring: false });
+    logAudit('ADD_PUB_HOLIDAY', dv + ' · ' + nv);
+    saveData();
+    showToast('Custom holiday added.', 'ok');
+  }
+  function delPub(id) {
+    if (!isAdmin()) return;
+    const h = state.data.customHolidays.find(x => x.id === id);
+    if (!h) return;
+    state.data.customHolidays = state.data.customHolidays.filter(x => x.id !== id);
+    logAudit('DEL_PUB_HOLIDAY', h.date + ' · ' + h.name);
+    saveData();
+    showToast('Custom holiday removed.', 'ok');
+  }
+
+  function changeRole(personId, newRole) {
+    if (!isSuper()) { showToast('Only super admin can change roles.', 'error'); return; }
+    const p = pById(state.data.people, personId);
+    if (!p) return;
+    if (p.role === 'super' && newRole !== 'super' && countSupers() === 1) {
+      if (!confirm('WARNING: ' + p.name + ' is the LAST super admin. Demoting them will lock everyone out of role management permanently. Continue?')) return;
+    }
+    const oldRole = p.role;
+    p.role = newRole;
+    logAudit('ROLE_CHANGE', p.name + ' · ' + oldRole + ' → ' + newRole);
+    saveData();
+    showToast(p.name + ' is now ' + newRole + '.', 'ok');
+  }
+
+  // --- Event delegation ---
+  document.body.addEventListener('click', function(e) {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const act = btn.dataset.action;
+    if (act === 'nav') { state.page = btn.dataset.page; state.toast = null; render(); }
+    else if (act === 'view') { state.view = btn.dataset.v; render(); }
+    else if (act === 'month-prev') { if (state.cursorMonth === 0) { state.cursorMonth = 11; state.cursorYear--; } else state.cursorMonth--; render(); }
+    else if (act === 'month-next') { if (state.cursorMonth === 11) { state.cursorMonth = 0; state.cursorYear++; } else state.cursorMonth++; render(); }
+    else if (act === 'month-today') { state.cursorYear = today.getFullYear(); state.cursorMonth = today.getMonth(); render(); }
+    else if (act === 'cell-click') { handleCellClick(btn.dataset.date, btn.dataset.person); }
+    else if (act === 'cal-cell') { handleCalCellClick(btn.dataset.date); }
+    else if (act === 'submit-leave') { submitLeave(); render(); }
+    else if (act === 'approve-leave') { approveLeave(btn.dataset.id); render(); }
+    else if (act === 'reject-leave') { rejectLeave(btn.dataset.id); render(); }
+    else if (act === 'add-note') { addNote(); render(); }
+    else if (act === 'del-note') { delNote(btn.dataset.id); render(); }
+    else if (act === 'admin-tab') { state.adminTab = btn.dataset.tab; render(); }
+    else if (act === 'add-person') { addPerson(); render(); }
+    else if (act === 'del-person') { delPerson(btn.dataset.id); render(); }
+    else if (act === 'add-pub') { addPub(); render(); }
+    else if (act === 'del-pub') { delPub(btn.dataset.id); render(); }
+    else if (act === 'promote-super') { changeRole(btn.dataset.id, 'super'); render(); }
+    else if (act === 'promote-admin') { changeRole(btn.dataset.id, 'admin'); render(); }
+    else if (act === 'demote-super') { changeRole(btn.dataset.id, 'admin'); render(); }
+    else if (act === 'demote-user') { changeRole(btn.dataset.id, 'user'); render(); }
+    else if (act === 'ce-close' || act === 'ce-bg-click') {
+      if (act === 'ce-bg-click' && e.target.closest('[data-stop]')) return;
+      state.cellEditor = null; render();
+    }
+    else if (act === 'ce-save-text') { saveLeaveText(btn.dataset.id); state.cellEditor = null; render(); }
+    else if (act === 'ce-approve') { approveLeave(btn.dataset.id); state.cellEditor = null; render(); }
+    else if (act === 'ce-reject') { rejectLeave(btn.dataset.id); state.cellEditor = null; render(); }
+    else if (act === 'ce-delete') { if (confirm('Delete this absence?')) { deleteLeave(btn.dataset.id); state.cellEditor = null; render(); } }
+    else if (act === 'ce-create') { createLeaveFromModal(btn.dataset.person, btn.dataset.date); state.cellEditor = null; render(); }
+  });
+
+  document.body.addEventListener('change', function(e) {
+    const el = e.target;
+    if (!el.dataset.bind) return;
+    const b = el.dataset.bind;
+    if (b === 'add-person') { state.addForm.personId = el.value; render(); }
+    else if (b === 'add-range') { state.addForm.useRange = el.checked; if (!el.checked) state.addForm.dateEnd = ''; render(); }
+    else if (b === 'add-start') { state.addForm.dateStart = el.value; render(); }
+    else if (b === 'add-end') { state.addForm.dateEnd = el.value; render(); }
+    else if (b === 'add-half') { state.addForm.half = el.checked; render(); }
+    else if (b === 'add-text') { state.addForm.text = el.value; }
+    else if (b === 'note-date') { state.notesNew.date = el.value; render(); }
+    else if (b === 'note-text') { state.notesNew.text = el.value; }
+    else if (b === 'active-person') { state.activePersonId = el.value; state.page = 'overview'; render(); }
+  });
+  document.body.addEventListener('input', function(e) {
+    const el = e.target;
+    if (!el.dataset.bind) return;
+    if (el.dataset.bind === 'add-text') state.addForm.text = el.value;
+    else if (el.dataset.bind === 'note-text') state.notesNew.text = el.value;
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
